@@ -3,11 +3,14 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Contact — ChainPlus</title>
 <meta name="description" content="Contact ChainPlus with questions, corrections or takedown requests." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://chainplus.tech/contact.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Contact — ChainPlus" />
 <meta property="og:description" content="Contact ChainPlus for questions, feedback, or support." />
@@ -39,14 +42,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script type="application/ld+json">
   {
@@ -68,13 +63,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header class="masthead">
   <div class="masthead-top">
     <a class="brand" href="index.html">ChainPlus<span class="dot">.</span></a>
-        <nav class="mast-nav" aria-label="Primary">
+        <button id="mobileMenuBtn" class="iconbtn mobile-only" aria-label="Open menu" aria-expanded="false" style="margin-left:auto">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <nav class="mast-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="markets.html">Markets</a>
       <a href="opensource.html">Open source</a>
       <a href="insights.html">Insights</a>
       <a href="research.html">Research</a>
       <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
       <a href="methodology.html">Methodology</a>
       <a href="about.html">About</a>
@@ -104,7 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h1>Contact us</h1>
     <p class="lead">We read every message. Use the form below for questions, corrections, takedown requests or partnership inquiries.</p>
 
-    <form class="form" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';try{const r=await fetch((window.CHAINPLUS_API||localStorage.getItem('cp-api-base')||'https://chainpulse-api.miketembo828.workers.dev')+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.querySelector('#name').value,email:f.querySelector('#email').value,subject:f.querySelector('#subject').value,message:f.querySelector('#message').value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast('Thanks! Your message has been sent.');f.reset();}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Send message';})();">
+    <form class="form" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';try{const r=await fetch((window.CHAINPLUS_API||'https://chainpulse-api.miketembo828.workers.dev')+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.querySelector('#name').value,email:f.querySelector('#email').value,subject:f.querySelector('#subject').value,message:f.querySelector('#message').value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast('Thanks! Your message has been sent.');f.reset();}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Send message';})();">
       <div>
         <label for="name">Name</label>
         <input id="name" name="name" type="text" required autocomplete="name" />
@@ -123,6 +122,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAF13hunwl49-ZsZt" data-action="contact" style="margin:12px 0"></div>
       <button type="submit">Send message</button>
+    <p class="muted small" style="margin:8px 0 0;font-size:12px">We use your details only to reply to this message. See our <a href="privacy.html" style="color:var(--accent);text-decoration:underline">Privacy Policy</a>.</p>
     </form>
 
     <h2>Other ways to reach us</h2>
@@ -179,19 +179,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

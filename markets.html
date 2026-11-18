@@ -3,6 +3,8 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>ChainPlus — Crypto Markets &amp; Live Prices</title>
 <meta name="description" content="Real-time cryptocurrency market data, live prices, 24h changes and sparkline charts for Bitcoin, Ethereum, Solana and more. Filter crypto headlines by coin." />
@@ -10,6 +12,7 @@
 <meta name="author" content="ChainPlus" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <link rel="canonical" href="https://chainplus.tech/markets.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="ChainPlus — Crypto Markets & Live Prices" />
 <meta property="og:description" content="Live crypto prices, 24h changes, sparkline charts and market-filtered headlines for Bitcoin, Ethereum, Solana and more." />
@@ -32,7 +35,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
+  "@type": "WebPage",
   "name": "ChainPlus",
   "url": "https://chainplus.tech/",
   "description": "Real-time blockchain and cryptocurrency news aggregator.",
@@ -57,14 +60,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body data-page="markets">
@@ -83,6 +78,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <a href="insights.html">Insights</a>
       <a href="research.html">Research</a>
       <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
       <a href="methodology.html">Methodology</a>
       <a href="about.html">About</a>
@@ -177,7 +173,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <h3 style="font-size:16px;font-family:var(--font-display);margin:0 0 12px">Related ChainPlus Insights</h3>
         <div id="relatedInsightsList" style="display:grid;gap:8px"></div>
       </div>
-      <div class="market-strip" id="marketStrip">
+      <div class="market-strip" id="marketStrip" aria-live="polite" aria-busy="true">
+        <div class="empty" style="grid-column:1/-1">Loading live prices…</div>
         <div class="skeleton skeleton-card"></div>
       </div>
     </section>
@@ -290,10 +287,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="cta-widget">
       <h3 style="font-family:var(--font-display);font-size:24px;margin:0 0 8px">Stay in the loop</h3>
       <p class="muted small" style="margin:0 0 16px">Get the top crypto headlines in your inbox. No spam, unsubscribe anytime.</p>
-      <form class="form" style="max-width:420px;margin:0 auto" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const i=f.querySelector('input[type=email]');const b=f.querySelector('button');b.disabled=true;b.textContent='...';try{const r=await fetch((window.CHAINPLUS_API||localStorage.getItem('cp-api-base')||'https://chainpulse-api.miketembo828.workers.dev')+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast(d.message==='already subscribed'?'You\'re already subscribed!':'Thanks! You\'re subscribed.');i.value='';}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Subscribe';})();">
+      <form class="form" style="max-width:420px;margin:0 auto" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const i=f.querySelector('input[type=email]');const b=f.querySelector('button');b.disabled=true;b.textContent='...';try{const r=await fetch((window.CHAINPLUS_API||'https://chainpulse-api.miketembo828.workers.dev')+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast(d.message==='already subscribed'?'You\'re already subscribed!':'Thanks! You\'re subscribed.');i.value='';}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Subscribe';})();">
         <input type="email" placeholder="you@example.com" required aria-label="Email address" />
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAF13hunwl49-ZsZt" data-action="subscribe" style="margin:12px 0"></div>
       <button type="submit">Subscribe</button>
+      <p class="muted small" style="margin:8px 0 0;font-size:12px">By subscribing you agree to our <a href="privacy.html" style="color:var(--accent);text-decoration:underline">Privacy Policy</a>. Unsubscribe anytime.</p>
       </form>
     </div>
   </div>
@@ -326,19 +324,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

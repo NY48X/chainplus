@@ -3,7 +3,7 @@
   'use strict';
 
   function safeGetItem(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-  const API = (window.CHAINPLUS_API) || safeGetItem('cp-api-base') || 'https://chainpulse-api.miketembo828.workers.dev';
+  const API = (window.CHAINPLUS_API) || 'https://chainpulse-api.miketembo828.workers.dev';
   const CG = 'https://api.coingecko.com/api/v3';
   const RSS_BACKUPS = [
     'https://www.coindesk.com/arc/outboundfeeds/rss/',
@@ -202,6 +202,30 @@
     return r.json();
   }
 
+  /* ---------- consent-gated third parties ---------- */
+  function loadConsentedScripts(){
+    try{
+      var c = window.Cookiebot && window.Cookiebot.consent;
+      if(!c) return;
+      if(c.marketing && !document.getElementById('adsense-js')){
+        var a=document.createElement('script');
+        a.id='adsense-js'; a.async=true; a.crossOrigin='anonymous';
+        a.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909';
+        document.head.appendChild(a);
+      }
+      if(c.statistics && !document.getElementById('gtm-js')){
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+        var g=document.createElement('script');
+        g.id='gtm-js'; g.async=true;
+        g.src='https://www.googletagmanager.com/gtm.js?id=GTM-WQ5DD4BC';
+        document.head.appendChild(g);
+      }
+    }catch(e){}
+  }
+  window.addEventListener('CookiebotOnAccept', loadConsentedScripts);
+  window.addEventListener('CookiebotOnLoad', loadConsentedScripts);
+
   /* ---------- bookmarks ---------- */
   function loadBookmarks(){
     try{ const raw = localStorage.getItem('cp-bookmarks'); if(raw) state.bookmarks = new Set(JSON.parse(raw)); }catch(e){}
@@ -381,7 +405,7 @@ async function fetchRSSFallback(){
     const rail = $('#heroRail');
     if(!a){ if(headline) headline.textContent = 'No headlines yet'; return; }
     if(headline) headline.innerHTML = esc(decodeEntities(a.title)).replace(/(bitcoin|crypto|blockchain|ethereum|solana|defi|web3|nft)/gi, '<span class="accent">$1</span>');
-    if(dek) dek.textContent = stripHtml(a.description||'') || 'Aggregating real-time blockchain and cryptocurrency news from over 300 verified sources.';
+    if(dek) dek.textContent = stripHtml(a.description||'') || 'Aggregating real-time blockchain and cryptocurrency news from a curated set of verified crypto news feeds.';
     if(src) src.textContent = a.source || 'Unknown';
     if(time) time.textContent = a.timeAgo || timeAgo(a.pubDate);
     if(cat) cat.textContent = (a.category||'general').toUpperCase();
@@ -390,7 +414,7 @@ async function fetchRSSFallback(){
       rail.innerHTML = state.articles.slice(1,5).map(a=>`
         <article class="rail-card" data-url="${esc(a.link)}">
           <div class="rc-cat">${esc(decodeEntities(a.category||'general'))}</div>
-          <h3 class="rc-title">${esc(decodeEntities(a.title))}</h3>
+          <h2 class="rc-title">${esc(decodeEntities(a.title))}</h2>
           <div class="rc-meta">${esc(a.source||'')} · ${esc(a.timeAgo || timeAgo(a.pubDate))}</div>
         </article>`).join('');
       $$('#heroRail .rail-card').forEach((c,i)=>{ c.addEventListener('click', ()=> openArticle(state.articles[i+1])); });
@@ -566,7 +590,7 @@ async function fetchRSSFallback(){
         const sent = (t.sentiment||'neutral').toLowerCase();
         const sentCls = sent.includes('bull')?'bullish':sent.includes('bear')?'bearish':'neutral';
         const badge = (t.count||0) >= maxCount*0.7 ? 'hot' : (t.count||0) >= maxCount*0.4 ? 'rising' : 'stable';
-        const badgeLabel = badge==='hot'?'🔥 Hot':badge==='rising'?'↑ Rising':'→ Stable';
+        const badgeLabel = badge==='hot'?'Top mentions':badge==='rising'?'Active':'Quiet';
         const pct = Math.round(((t.count||0)/maxCount)*100);
         return `<div class="pulse-card ${sentCls}" data-topic="${esc(decodeEntities(t.topic))}">
           <div class="rank">${i+1}</div>
@@ -781,7 +805,7 @@ async function fetchRSSFallback(){
   }
 
   /* ---------- markets ---------- */
-  async function loadMarkets(){
+  async function loadMarkets(quick){
     try{
       // Fetch top 100 coins by market cap with sparklines (background fetches the rest)
       const r = await fetchRetry(`${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=24h`);
@@ -798,12 +822,12 @@ async function fetchRSSFallback(){
       (Array.isArray(data)?data:[]).forEach(d=>{ map[d.id] = d; });
       state.markets = map;
       state.marketCoins = (Array.isArray(data)?data:[]).map(d=>({id:d.id,sym:d.symbol.toUpperCase(),name:d.name}));
-      renderMarketStrip();
+      renderMarketStrip(); updateHomeSnapshot();
       try{ renderTopMovers(); }catch(e){ console.error(e); }
       try{ localStorage.setItem('cp-markets-cache', JSON.stringify(map)); }catch(e){}
 
       // Background: fetch coins 251-1000 in batches for comprehensive search coverage
-      (async () => {
+      if(!quick) (async () => {
         for(let page = 2; page <= 4; page++){
           try {
             const r2 = await fetchRetry(`${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=${page}&sparkline=false&price_change_percentage=24h`, {}, 2);
@@ -959,8 +983,32 @@ async function fetchRSSFallback(){
     if(idx < 0) return esc(text);
     return esc(text.slice(0,idx)) + '<span class="suggest-highlight">' + esc(text.slice(idx, idx+q.length)) + '</span>' + esc(text.slice(idx+q.length));
   }
+  function updateHomeSnapshot(){
+    const rows=document.querySelectorAll('#market-snapshot tr[data-coin]');
+    if(!rows.length || !state.markets) return;
+    rows.forEach(tr=>{
+      const d=state.markets[tr.dataset.coin]; if(!d) return;
+      const price=tr.children[1], chg=tr.children[2], cap=tr.children[3];
+      if(price) price.textContent=fmtPrice(d.current_price);
+      if(chg){
+        const p=Number(d.price_change_percentage_24h);
+        if(isFinite(p)){
+          chg.textContent=(p>=0?'+':'')+p.toFixed(2)+'%';
+          chg.style.color=p>=0?'var(--accent)':'#f87171';
+        }
+      }
+      if(cap && d.market_cap){
+        const v=d.market_cap;
+        cap.textContent=v>=1e12?'$'+(v/1e12).toFixed(2)+'T':v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+fmtNum(v);
+      }
+    });
+    const c=document.getElementById('snapshotCaption');
+    if(c) c.textContent='Live snapshot — updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' (CoinGecko). Full prices, charts and 45-second refreshes on the Markets page.';
+  }
+
   function renderMarketStrip(filter){
     const el = $('#marketStrip'); if(!el || !state.markets) return;
+    el.setAttribute('aria-busy','false');
     const q = (filter||'').toLowerCase().trim();
     const coins = (state.marketCoins.length ? state.marketCoins : (window.CP_DATA && window.CP_DATA.coins ? window.CP_DATA.coins.map(c=>({id:c.id,sym:c.sym,name:c.name})) : []));
     const filtered = q ? coins.filter(c=>c.name.toLowerCase().includes(q)||c.sym.toLowerCase().includes(q)) : coins;
@@ -1001,12 +1049,12 @@ async function fetchRSSFallback(){
         const riList = document.getElementById('relatedInsightsList');
         if(riWrap && riList){
           const insightsMap = {
-            'btc': [{title:'Bitcoin 30-Day Price Analysis', url:'bitcoin-30-day-analysis.html', desc:'Data-backed BTC trend analysis with charts and methodology'}],
+            'btc': [{title:'Bitcoin 30-Day Price Analysis', url:'bitcoin-30-day-analysis.html', desc:'Illustrative 30-day Bitcoin model with charts and stated limitations'}],
             'eth': [{title:'Understanding Ethereum: Smart Contracts and DeFi', url:'understanding-ethereum.html', desc:'What is Ethereum and how do smart contracts work'}],
-            'sol': [{title:'Solana Wallet Activity Analysis', url:'solana-wallet-activity-analysis.html', desc:'On-chain patterns and whale concentration across 10,000+ wallets'}],
+            'sol': [{title:'Solana Wallet Activity Analysis', url:'solana-wallet-activity-analysis.html', desc:'Illustrative model of 10,000 simulated Solana wallets'}],
             'default': [
               {title:'DeFi Protocol Liquidity Analysis', url:'defi-protocol-liquidity-analysis.html', desc:'TVL, volume, and capital efficiency across major DeFi protocols'},
-              {title:'MEV Extraction Case Study', url:'mev-extraction-case-study.html', desc:'Real MEV costs and mitigation strategies'}
+              {title:'MEV Extraction Case Study', url:'mev-extraction-case-study.html', desc:'Illustrative model of modelled MEV costs and mitigation'}
             ]
           };
           const key = sym.toLowerCase();
@@ -1286,7 +1334,9 @@ const si = $('#searchInput');
   });
 
   /* ---------- modal ---------- */
+  let lastFocus = null;
   function openArticle(a){
+    lastFocus = document.activeElement;
     const modal = $('#modal'); const content = $('#modalContent');
     if(!modal||!content) return;
     const related = state.articles.filter(x=>x.link!==a.link && (x.category===a.category)).slice(0,3);
@@ -1327,6 +1377,8 @@ const si = $('#searchInput');
       ${relatedHtml}${riHtml}${mktHtml}`;
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
+    const mainEl=document.getElementById('main'); if(mainEl) mainEl.inert=true;
+    const closeBtn=document.getElementById('modalClose'); if(closeBtn) setTimeout(()=>closeBtn.focus(),0);
     content.querySelectorAll('.related-item').forEach(el=>{ el.addEventListener('click', ()=> window.__openArticleByLink(el.dataset.link)); });
     const copyBtn = content.querySelector('[data-action="copy-link"]');
     if(copyBtn) copyBtn.addEventListener('click', ()=>{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(copyBtn.dataset.link).then(()=>window.__toast('Link copied')); } });
@@ -1453,7 +1505,17 @@ const si = $('#searchInput');
   function closeModal(){
     const m = $('#modal'); if(m){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); }
     document.body.style.overflow='';
+    const mainEl=document.getElementById('main'); if(mainEl) mainEl.inert=false;
+    if(lastFocus && typeof lastFocus.focus==='function'){ try{ lastFocus.focus(); }catch(e){} }
   }
+  document.addEventListener('keydown', function(e){
+    const m=$('#modal'); if(!m || !m.classList.contains('open') || e.key!=='Tab') return;
+    const f=[...m.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
   const mb = $('#modalBackdrop'); if(mb) mb.addEventListener('click', closeModal);
   const mc = $('#modalClose'); if(mc) mc.addEventListener('click', closeModal);
 
@@ -1531,6 +1593,19 @@ const si = $('#searchInput');
   if(mobileBtn && mobileNav){
     mobileBtn.addEventListener('click', ()=>{ const open = mobileNav.classList.toggle('open'); mobileBtn.setAttribute('aria-expanded', open?'true':'false'); });
     $$('#mobileNav a').forEach(a=> a.addEventListener('click', ()=> mobileNav.classList.remove('open')));
+  }
+  // Ticker pause control (WCAG 2.2.2)
+  const tickerEl = document.querySelector('.ticker');
+  if(tickerEl && !document.getElementById('tickerPause')){
+    const tb = document.createElement('button');
+    tb.id = 'tickerPause'; tb.className = 'ticker-pause'; tb.type = 'button';
+    tb.setAttribute('aria-pressed','false'); tb.textContent = 'Pause';
+    tb.addEventListener('click', ()=>{
+      const paused = tickerEl.classList.toggle('paused');
+      tb.textContent = paused ? 'Play' : 'Pause';
+      tb.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    });
+    tickerEl.appendChild(tb);
   }
   const btt = $('#backToTop');
   if(btt){
@@ -1628,6 +1703,7 @@ const si = $('#searchInput');
     // Page-aware loading: only fetch data needed for this page
     if(page === 'markets'){
       try { await loadMarkets(); } catch(e){ console.error('init load error:', e); }
+      state.marketTimer = setInterval(()=>loadMarkets(true), 45000);
     } else if(page === 'opensource'){
       try { await loadOSS(); } catch(e){ console.error('init load error:', e); }
     } else if(page === 'trending'){
@@ -1650,8 +1726,13 @@ const si = $('#searchInput');
     revealIn();
     state.pollTimer = setInterval(livePoll, 45000);
     document.addEventListener('visibilitychange', ()=>{
-      if(document.hidden){ if(state.pollTimer){ clearInterval(state.pollTimer); state.pollTimer = null; } }
-      else if(!state.pollTimer){ state.pollTimer = setInterval(livePoll, 45000); }
+      if(document.hidden){
+        if(state.pollTimer){ clearInterval(state.pollTimer); state.pollTimer = null; }
+        if(state.marketTimer){ clearInterval(state.marketTimer); state.marketTimer = null; }
+      } else {
+        if(!state.pollTimer){ state.pollTimer = setInterval(livePoll, 45000); }
+        if(state.marketTimer === null && state.marketTimer !== undefined){ state.marketTimer = setInterval(()=>loadMarkets(true), 45000); }
+      }
     });
     // Auto-search if ?q= param present
     const _qp = new URLSearchParams(window.location.search).get('q');
@@ -1660,6 +1741,7 @@ const si = $('#searchInput');
       if(_si){ _si.value = _qp; _si.dispatchEvent(new Event('input')); }
     }
     applyPageMode();
+    loadConsentedScripts();
     // Topic page: filter loaded articles by query topic
     const pg = (document.body && document.body.dataset && document.body.dataset.page) || 'news';
     if(pg === 'topic'){
@@ -1716,6 +1798,8 @@ const si = $('#searchInput');
     // Apply saved language to main content (translate titles/deks) if non-English
     const _lang = localStorage.getItem('cp-lang') || 'en';
     if(_lang !== 'en'){
+      document.documentElement.lang = _lang;
+      document.documentElement.dir = ['ar','he','fa','ur'].includes(_lang) ? 'rtl' : 'ltr';
       try { await translatePage(_lang); } catch(e){}
     }
   }
@@ -1868,12 +1952,12 @@ const si = $('#searchInput');
           const riList = document.getElementById('relatedInsightsList');
           if(riWrap && riList){
             const insightsMap = {
-              'btc': [{title:'Bitcoin 30-Day Price Analysis', url:'bitcoin-30-day-analysis.html', desc:'Data-backed BTC trend analysis with charts and methodology'}],
+              'btc': [{title:'Bitcoin 30-Day Price Analysis', url:'bitcoin-30-day-analysis.html', desc:'Illustrative 30-day Bitcoin model with charts and stated limitations'}],
               'eth': [{title:'Understanding Ethereum: Smart Contracts and DeFi', url:'understanding-ethereum.html', desc:'What is Ethereum and how do smart contracts work'}],
-              'sol': [{title:'Solana Wallet Activity Analysis', url:'solana-wallet-activity-analysis.html', desc:'On-chain patterns and whale concentration across 10,000+ wallets'}],
+              'sol': [{title:'Solana Wallet Activity Analysis', url:'solana-wallet-activity-analysis.html', desc:'Illustrative model of 10,000 simulated Solana wallets'}],
               'default': [
                 {title:'DeFi Protocol Liquidity Analysis', url:'defi-protocol-liquidity-analysis.html', desc:'TVL, volume, and capital efficiency across major DeFi protocols'},
-                {title:'MEV Extraction Case Study', url:'mev-extraction-case-study.html', desc:'Real MEV costs and mitigation strategies'}
+                {title:'MEV Extraction Case Study', url:'mev-extraction-case-study.html', desc:'Illustrative model of modelled MEV costs and mitigation'}
               ]
             };
             const key = sym.toLowerCase();

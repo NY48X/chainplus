@@ -3,6 +3,8 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>ChainPlus — Rising Topics</title>
 <meta name="description" content="Discover rising cryptocurrency topics and trends. See what's gaining traction in crypto news right now — from DeFi to Layer 1, NFTs to regulation." />
@@ -10,15 +12,16 @@
 <meta name="author" content="ChainPlus" />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://chainplus.tech/topic.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="ChainPlus — Rising Topics" />
-<meta property="og:description" content="Discover rising cryptocurrency topics and trends from 300+ verified sources." />
+<meta property="og:description" content="Discover rising cryptocurrency topics and trends from verified crypto news sources." />
 <meta property="og:site_name" content="ChainPlus" />
 <meta property="og:image" content="https://chainplus.tech/og-image.png" />
 <meta property="og:url" content="https://chainplus.tech/topic.html" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ChainPlus — Rising Topics" />
-<meta name="twitter:description" content="Discover rising cryptocurrency topics and trends from 300+ verified sources." />
+<meta name="twitter:description" content="Discover rising cryptocurrency topics and trends from verified crypto news sources." />
 <meta name="twitter:image" content="https://chainplus.tech/og-image.png" />
 <meta name="theme-color" content="#0a0a0c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Cpath d='M6 22 L16 8 L26 22' fill='none' stroke='%2300e5a0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ff5c7a'/%3E%3C/svg%3E" />
@@ -44,14 +47,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script type="application/ld+json">
   {
@@ -150,7 +145,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <!-- Rising Topics Hero -->
     <div class="rising-hero" id="risingHero">
       <h1>Rising Topics</h1>
-      <p>What the crypto world is talking about right now. Discover emerging narratives, track momentum, and find the stories behind the trends.</p>
+      <p>What the crypto world is talking about right now. Discover emerging narratives, track coverage volume, and find the stories behind the trends.</p>
     </div>
 
     <!-- Topic of the Hour Spotlight -->
@@ -224,7 +219,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="container">
         <h2 style="font-family:var(--font-display);font-size:22px;margin:0 0 16px">How Rising Topics Work</h2>
         <div style="max-width:720px;line-height:1.7;color:var(--text-2);font-size:15px">
-          <p>Our rising topics engine analyzes headlines from over 300 verified crypto news sources in real time. It extracts meaningful keywords and phrases, filters out common stop words, and ranks topics by frequency of mention. Each topic is classified with a sentiment indicator based on associated keywords.</p>
+          <p>Our rising topics engine analyzes headlines from over a curated set of verified crypto news sources in real time. It extracts meaningful keywords and phrases, filters out common stop words, and ranks topics by frequency of mention. Each topic is classified with a sentiment indicator based on associated keywords.</p>
           <p>Topics are refreshed every 60 seconds as new headlines are published. The "Pulse" section shows the top topics gaining traction right now. "All Rising" lists every topic we're tracking, ranked by mentions. "Just Emerged" highlights topics that appeared in headlines for the first time recently.</p>
           <p>Click any topic to see all related headlines. Use the sector filters to explore topics by category — DeFi, Layer 1, NFT, regulation, and more.</p>
         </div>
@@ -238,10 +233,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="cta-widget">
       <h3 style="font-family:var(--font-display);font-size:24px;margin:0 0 8px">Stay in the loop</h3>
       <p class="muted small" style="margin:0 0 16px">Get the top crypto headlines in your inbox. No spam, unsubscribe anytime.</p>
-      <form class="form" style="max-width:420px;margin:0 auto" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const i=f.querySelector('input[type=email]');const b=f.querySelector('button');b.disabled=true;b.textContent='...';try{const r=await fetch((window.CHAINPLUS_API||localStorage.getItem('cp-api-base')||'https://chainpulse-api.miketembo828.workers.dev')+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast(d.message==='already subscribed'?'You\\'re already subscribed!':'Thanks! You\\'re subscribed.');i.value='';}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Subscribe';})();">
+      <form class="form" style="max-width:420px;margin:0 auto" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const i=f.querySelector('input[type=email]');const b=f.querySelector('button');b.disabled=true;b.textContent='...';try{const r=await fetch((window.CHAINPLUS_API||'https://chainpulse-api.miketembo828.workers.dev')+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast(d.message==='already subscribed'?'You\\'re already subscribed!':'Thanks! You\\'re subscribed.');i.value='';}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Subscribe';})();">
         <input type="email" placeholder="you@example.com" required aria-label="Email address" />
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAF13hunwl49-ZsZt" data-action="subscribe" style="margin:12px 0"></div>
       <button type="submit">Subscribe</button>
+      <p class="muted small" style="margin:8px 0 0;font-size:12px">By subscribing you agree to our <a href="privacy.html" style="color:var(--accent);text-decoration:underline">Privacy Policy</a>. Unsubscribe anytime.</p>
       </form>
     </div>
   </div>
@@ -254,7 +250,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p>Rising Topics is ChainPlus's topic discovery dashboard. It analyzes hundreds of crypto news headlines in real time to identify which topics are gaining traction, how sentiment is shifting, and which stories are emerging before they hit mainstream coverage.</p>
       <p>Unlike simple keyword counting, our trending engine uses bigram extraction (two-word phrases) to catch multi-word entities like "Pump.fun" or "ETF approval." It applies crypto-specific sentiment analysis, frequency thresholds, and daily rotating seeds to surface meaningful trends rather than noise.</p>
       <h3 style="font-family:var(--font-display);font-size:18px;margin:24px 0 8px;color:var(--text)">How Topics Are Ranked</h3>
-      <p>Topics are ranked by mention frequency across our 300+ news sources. Single words need 2+ mentions to qualify; two-word phrases need 1+ mention. This balances sensitivity (catching emerging topics early) against noise (filtering out one-off mentions).</p>
+      <p>Topics are ranked by mention frequency across our curated news sources. Single words need 2+ mentions to qualify; two-word phrases need 1+ mention. This balances sensitivity (catching emerging topics early) against noise (filtering out one-off mentions).</p>
       <h3 style="font-family:var(--font-display);font-size:18px;margin:24px 0 8px;color:var(--text)">Sentiment Classification</h3>
       <p>Each topic is classified as bullish, bearish, or neutral based on surrounding context. We use crypto-specific keyword matching (e.g., "surge" → bullish, "crash" → bearish) with word-boundary matching to reduce false positives. Sentiment is approximate — natural language is messy, and sarcasm or context-dependent usage can trip up keyword-based systems.</p>
       <h3 style="font-family:var(--font-display);font-size:18px;margin:24px 0 8px;color:var(--text)">Topic Sectors</h3>
@@ -274,6 +270,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="index.html">Home</a>
         <a href="markets.html">Markets</a>
         <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
         <a href="opensource.html">Open Source</a>
         <a href="insights.html">Insights</a>
@@ -289,19 +286,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

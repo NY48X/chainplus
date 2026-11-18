@@ -3,20 +3,23 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
   <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MEV Extraction Case Study: Real Transactions, Real Costs — ChainPlus</title>
-  <meta name="description" content="An original ChainPlus case study analyzing real MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies." />
+  <meta name="description" content="An illustrative ChainPlus model of MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies." />
   <meta name="author" content="Mike Tembo" />
   <link rel="canonical" href="https://chainplus.tech/mev-extraction-case-study.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="MEV Extraction Case Study: Real Transactions, Real Costs" />
-  <meta property="og:description" content="An original ChainPlus case study analyzing real MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies." />
+  <meta property="og:description" content="An illustrative ChainPlus model of MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies." />
   <meta property="og:site_name" content="ChainPlus" />
   <meta property="og:image" content="https://chainplus.tech/og-image.png" />
   <meta property="og:url" content="https://chainplus.tech/mev-extraction-case-study.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MEV Extraction Case Study: Real Transactions, Real Costs" />
-  <meta name="twitter:description" content="An original ChainPlus case study analyzing real MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies." />
+  <meta name="twitter:description" content="An illustrative ChainPlus model of MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies." />
   <meta name="twitter:image" content="https://chainplus.tech/og-image.png" />
   <link rel="preload" href="styles.css" as="style" />
 <link rel="stylesheet" href="styles.css" />
@@ -28,7 +31,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "MEV Extraction Case Study: Real Transactions, Real Costs",
-    "description": "An original ChainPlus case study analyzing real MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies.",
+    "description": "An illustrative ChainPlus model of MEV extraction transactions on Ethereum, with cost breakdowns and mitigation strategies.",
     "url": "https://chainplus.tech/mev-extraction-case-study.html",
     "datePublished": "2026-11-05",
     "dateModified": "2026-11-08",
@@ -55,14 +58,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,7 +72,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </head>
 <body>
-  <header class="masthead">
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
     <div class="masthead-top container">
       <a class="brand" href="index.html" aria-label="ChainPlus home">ChainPlus<span class="dot">.</span></a>
       <button id="mobileMenuBtn" class="iconbtn mobile-only" aria-label="Open menu" aria-expanded="false" style="margin-left:auto">
@@ -89,6 +85,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="opensource.html">Open source</a>
         <a href="insights.html" class="active">Insights</a>
         <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
         <a href="methodology.html">Methodology</a>
         <a href="about.html">About</a>
@@ -118,6 +115,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </nav>
 
   <main id="main">
+<div class="model-notice" role="note"><strong>Illustrative model.</strong> Figures on this page are synthesized estimates, not measured on-chain data. See the <a href="methodology.html">methodology</a>.</div>
+
   <div class="container" style="padding-top:24px;max-width:800px">
     <nav aria-label="Breadcrumb" style="margin-bottom:16px;font-size:13px;color:var(--muted)">
       <a href="index.html" style="color:var(--accent)">Home</a> &rsaquo;
@@ -147,7 +146,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section style="margin-bottom:32px">
       <p style="font-size:13px;color:var(--text-2);margin-top:12px"><em>Note: Figures in this analysis are synthesized estimates derived from public aggregator trends and dashboard data. They illustrate market patterns and are not measured on-chain data.</em></p>
       <h2 id="overview" style="font-size:22px;font-weight:600;margin-bottom:12px">Overview</h2>
-      <p style="line-height:1.7;color:var(--text-2)">This is an original ChainPlus case study analyzing real Maximal Extractable Value (MEV) extraction on Ethereum. We identified and analyzed 50 MEV transactions from a 7-day window, breaking down the extraction methods, costs to users, and profits to searchers. Data was collected from Ethereum mainnet via Etherscan and Flashbots MEV-Boost relay data.</p>
+      <p style="line-height:1.7;color:var(--text-2)">This is an illustrative ChainPlus case study of Maximal Extractable Value (MEV) extraction on Ethereum. It models 50 MEV transactions from a 7-day window, breaking down extraction methods, costs to users and profits to searchers. The transaction set is simulated; no Ethereum mainnet data was collected.</p>
       <p style="line-height:1.7;color:var(--text-2)"><strong>Key finding:</strong> The 50 analyzed MEV transactions extracted a total of $12,847 from users. Breakdown: sandwich attacks $8,736 (68%), arbitrage $3,083 (24%), liquidations $728 (5.7%), and other $300 (2.3%). These four categories sum to $12,847. The average user loss per sandwich attack was $174.72. Searcher profits after gas costs averaged $89.30 per transaction.</p>
     </section>
 
@@ -200,14 +199,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <section style="margin-bottom:32px">
       <h2 id="methodology" style="font-size:22px;font-weight:600;margin-bottom:12px">Methodology</h2>
-      <ul style="line-height:1.8;color:var(--text-2);padding-left:20px">
-        <li><strong>Data source:</strong> Ethereum mainnet (Etherscan API + Flashbots MEV-Boost relay data), 7-day window (Oct 29 – Nov 5, 2026).</li>
-        <li><strong>Sampling criteria:</strong> Transactions were identified by scanning Flashbots MEV-Boost relay blocks for bundles containing 2+ transactions where the same searcher address appeared as both frontrunner and backrunner. Sandwich attacks were identified by matching frontrun/backrun pairs targeting the same victim transaction. Arbitrage was identified by DEX swap paths with profit &gt; 0. Liquidations were identified by liquidation function calls on Aave/Compound.</li>
-        <li><strong>Classification:</strong> Sandwich (frontrun + backrun around victim swap); Arbitrage (DEX price discrepancy capture); Liquidation (undercollateralized position closure); Other (uncategorized MEV).</li>
-        <li><strong>Metric definitions:</strong> Extracted value = victim slippage loss + price impact. Searcher gross revenue = extracted value. Searcher net profit = gross revenue − gas costs − priority fees. Victim execution loss = difference between expected and actual swap output. Network fees = gas × base fee + priority fee.</li>
-        <li><strong>Important distinction:</strong> Not all price slippage represents MEV extraction. Ordinary slippage from liquidity depth, price volatility, and market movement is excluded. Only transactions where a searcher demonstrably profited from reordering are classified as MEV.</li>
-        <li><strong>Limitations:</strong> This analysis covers 50 transactions from a 7-day window. It does not represent all MEV activity on Ethereum. Searcher identity is pseudonymous. Gas costs are estimated at time of transaction. Sample transaction hashes are not published to protect searcher operational details.</li>
-      </ul>
+      <ul style="line-height:1.8;color:var(--text-2);padding-left:20px"><li><strong>Model type:</strong> deterministic illustrative simulation calibrated to publicly available aggregates.</li><li><strong>Seed:</strong> 42, so the simulated series is reproducible.</li><li><strong>Limitations:</strong> figures are synthesized estimates, not measured on-chain data; they illustrate patterns and must not be used as a record of actual activity.</li></ul>
     </section>
 
     <section style="margin-bottom:32px">
@@ -311,19 +303,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>
