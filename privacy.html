@@ -3,11 +3,14 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Privacy Policy — ChainPlus</title>
 <meta name="description" content="ChainPlus privacy policy: how we collect, use, and protect your information, including cookies, advertising, and your data rights under GDPR and CCPA." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://chainplus.tech/privacy.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Privacy — ChainPlus" />
 <meta property="og:description" content="ChainPlus privacy policy and data handling practices." />
@@ -39,14 +42,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,13 +64,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header class="masthead">
   <div class="masthead-top">
     <a class="brand" href="index.html">ChainPlus<span class="dot">.</span></a>
-        <nav class="mast-nav" aria-label="Primary">
+        <button id="mobileMenuBtn" class="iconbtn mobile-only" aria-label="Open menu" aria-expanded="false" style="margin-left:auto">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <nav class="mast-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="markets.html">Markets</a>
       <a href="opensource.html">Open source</a>
       <a href="insights.html">Insights</a>
       <a href="research.html">Research</a>
       <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
       <a href="methodology.html">Methodology</a>
       <a href="about.html">About</a>
@@ -103,10 +102,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <main id="main">
   <div class="container page">
     <h1>Privacy Policy</h1>
-    <p class="lead">Last updated: November 6, 2026. This policy explains how ChainPlus ("we", "us", "our") collects, uses, stores, and protects information when you use chainplus.tech (the "Site").</p>
+    <p class="lead">Last updated: November 18, 2026. This policy explains how ChainPlus ("we", "us", "our") collects, uses, stores, and protects information when you use chainplus.tech (the "Site").</p>
 
     <h2>1. Who we are</h2>
-    <p>ChainPlus is a real-time cryptocurrency and blockchain news aggregator operated as an independent project. We are the data controller for the personal information described in this policy. For privacy questions or requests, contact us at <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>.</p>
+    <p>ChainPlus is a real-time cryptocurrency and blockchain news aggregator operated by Mike Tembo as an independent project. We are the data controller for the personal information described in this policy. For privacy questions or requests, contact us at <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>.</p>
 
     <h2>2. Information we collect</h2>
     <p>We collect minimal information. The Site does not require registration or user accounts.</p>
@@ -120,7 +119,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h3>2.2 Information collected automatically</h3>
     <ul>
       <li><strong>Server and request data</strong> — IP address, browser type, operating system, referring URL, and request timestamps. These are processed by our hosting provider (GitHub Pages) and Cloudflare (CDN/proxy) as part of standard web infrastructure.</li>
-      <li><strong>Local storage data</strong> — We store the following in your browser's <code>localStorage</code> and <code>sessionStorage</code>: language preference (<code>cp-lang</code>), theme preference (<code>cp-theme</code>), cookie consent status (<code>cp-cookies</code>), API base URL (<code>cp-api-base</code>), and cached news/market data (<code>cp-news-cache</code>, <code>cp-markets-cache</code>). This data never leaves your browser.</li>
+      <li><strong>Local storage data</strong> — We store the following in your browser's <code>localStorage</code>: language preference (<code>cp-lang</code>), theme preference (<code>cp-theme</code>), terminal-mode preference (<code>cp-terminal</code>), saved articles (<code>cp-bookmarks</code>), and cached news/market data (<code>cp-news-cache</code>, <code>cp-markets-cache</code>). Cookie consent is stored by our consent manager (Cookiebot) in the <code>CookieConsent</code> cookie. This data stays in your browser and is not sent to our servers.</li>
     </ul>
 
     <h3>2.3 Information collected by third parties</h3>
@@ -180,7 +179,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <h2>7. Data retention</h2>
     <ul>
-      <li><strong>Newsletter subscribers</strong> — Retained until you unsubscribe. You can request deletion at any time by emailing <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>.</li>
+      <li><strong>Newsletter subscribers</strong> — Retained until you unsubscribe. You can unsubscribe at any time on the <a href="unsubscribe.html" style="color:var(--accent)">unsubscribe page</a> or request deletion by emailing <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>.</li>
       <li><strong>Contact form submissions</strong> — Retained for up to 12 months, then deleted.</li>
       <li><strong>Cached data in your browser</strong> — Controlled by you. Clear your browser data to remove.</li>
       <li><strong>Server logs</strong> — Retained by hosting providers per their own policies (typically 30–90 days).</li>
@@ -207,7 +206,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <p>To exercise any of these rights, email <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>. We will respond within 30 days. We may need to verify your identity before processing your request.</p>
 
     <h2>11. California residents (CCPA/CPRA)</h2>
-    <p>If you are a California resident, you have the right to know what personal information we collect, the right to delete it, the right to correct it, and the right to opt out of its sale or sharing. We do not sell or share personal information for cross-context behavioral advertising. To submit a request, email <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>.</p>
+    <p>If you are a California resident, you have the right to know what personal information we collect, the right to delete it, the right to correct it, and the right to opt out of its sale or sharing. We do not sell personal information for money. Where you consent to personalized advertising, our advertising partners may process data for cross-context behavioral advertising; you can opt out at any time by denying marketing consent in the Cookie Settings panel or via <a href="https://www.google.com/settings/ads" style="color:var(--accent)" target="_blank" rel="noopener">Google Ads Settings</a>. To submit a request, email <a href="mailto:support@chainplus.tech" style="color:var(--accent)">support@chainplus.tech</a>.</p>
 
     <h2>12. European Economic Area and UK residents (GDPR/UK GDPR)</h2>
     <p>If you are in the EEA or UK, you have the rights described in Section 10. You also have the right to lodge a complaint with your local supervisory authority. Our legal basis for processing is set out in Section 3. We do not use automated decision-making or profiling that produces legal effects.</p>
@@ -249,19 +248,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

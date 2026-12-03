@@ -3,22 +3,25 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>ChainPlus — Live Blockchain &amp; Crypto News</title>
-<meta name="description" content="ChainPlus is a real-time blockchain and cryptocurrency news aggregator. Breaking headlines, market data, trending topics, fear &amp; greed index and trending open-source projects — live flowing updates from 300+ verified sources." />
+<meta name="description" content="Real-time crypto news from verified publisher feeds, live market data, trending topics and open-source projects." />
 <meta name="keywords" content="crypto news, blockchain news, bitcoin news, ethereum news, defi news, solana news, crypto market, fear and greed index, crypto open source" />
 <meta name="author" content="ChainPlus" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <link rel="canonical" href="https://chainplus.tech/" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="ChainPlus — Live Blockchain & Crypto News" />
-<meta property="og:description" content="Real-time blockchain and crypto news from 300+ sources, plus markets, sentiment and trending open-source projects." />
+<meta property="og:description" content="Real-time crypto news, live market data and open-source trends from ChainPlus." />
 <meta property="og:site_name" content="ChainPlus" />
 <meta property="og:image" content="https://chainplus.tech/og-image.png" />
 <meta property="og:url" content="https://chainplus.tech/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ChainPlus — Live Blockchain & Crypto News" />
-<meta name="twitter:description" content="Real-time blockchain and crypto news from 300+ sources, plus markets, sentiment and trending open-source projects." />
+<meta name="twitter:description" content="Real-time crypto news, live market data and open-source trends from ChainPlus." />
 <meta name="twitter:image" content="https://chainplus.tech/og-image.png" />
 <meta name="theme-color" content="#0a0a0c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Cpath d='M6 22 L16 8 L26 22' fill='none' stroke='%2300e5a0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ff5c7a'/%3E%3C/svg%3E" />
@@ -58,14 +61,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body data-page="home">
@@ -86,6 +81,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <a href="insights.html">Insights</a>
       <a href="research.html">Research</a>
       <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
       <a href="methodology.html">Methodology</a>
       <a href="about.html">About</a>
@@ -143,12 +139,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" role="region" aria-label="Top stories">
   <div class="container">
     <div class="hero-grid">
       <div class="hero-main" id="heroMain">
                 <h1 class="hero-headline">Kraken parent Payward and its clients buy AAVE tokens in DeFi investment push</h1>
-        <p class="hero-dek">Aggregating real-time blockchain and cryptocurrency news from over 300 verified sources.</p>
+        <p class="hero-dek">Aggregating real-time blockchain and cryptocurrency news from a curated set of verified crypto news feeds.</p>
         <div class="hero-meta">
           <span class="src" id="heroSource">—</span>
           <span class="dot"></span>
@@ -156,12 +152,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <span class="dot"></span>
           <span id="heroCat">—</span>
         </div>
-        <a class="hero-cta" id="heroCta" href="#" target="_blank" rel="noopener">Read full story →</a>
+        <a class="hero-cta" id="heroCta" href="news.html" rel="noopener">Read full story →</a>
       </div>
-      <aside class="hero-rail" id="heroRail">
+      <div class="hero-rail" id="heroRail">
         <div class="skeleton skeleton-card"></div>
         <div class="skeleton skeleton-card"></div>
-      </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -170,11 +166,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <div class="container">
-  <div class="chips-bar" id="categoryChips" role="tablist" aria-label="Categories"></div>
+  <div class="chips-bar" id="categoryChips" role="group" aria-label="Categories"></div>
 </div>
 
 <main id="main">
-<noscript><div style="padding:20px;text-align:center;color:var(--text-2)">ChainPlus aggregates real-time blockchain and cryptocurrency news from 300+ sources. <a href="news.html" style="color:var(--accent)">Browse latest headlines</a> or <a href="insights.html" style="color:var(--accent)">read our insights</a>.</div></noscript>
+<noscript><div style="padding:20px;text-align:center;color:var(--text-2)">ChainPlus aggregates real-time blockchain and cryptocurrency news from curated crypto sources. <a href="news.html" style="color:var(--accent)">Browse latest headlines</a> or <a href="insights.html" style="color:var(--accent)">read our insights</a>.</div></noscript>
   <div class="container" style="padding-top:16px">
     <div id="searchBanner" class="search-banner hidden"></div>
 
@@ -188,19 +184,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="bitcoin-30-day-analysis.html" style="display:block;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)">
           <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Data Analysis · Nov 5, 2026</div>
           <h3 style="font-family:var(--font-display);font-size:18px;margin:0 0 8px">Bitcoin 30-Day Price Analysis</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">Data-backed analysis of BTC price action over 30 days using CoinGecko hourly data. Includes charts, methodology, and key observations.</p>
+          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">Model-based analysis of BTC price action over 30 days using CoinGecko hourly data. Includes charts, methodology, and key observations.</p>
           <span style="font-size:12px;color:var(--accent)">Read research →</span>
         </a>
         <a href="solana-wallet-activity-analysis.html" style="display:block;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)">
           <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Data Analysis · Nov 5, 2026</div>
           <h3 style="font-family:var(--font-display);font-size:18px;margin:0 0 8px">Solana Wallet Activity Analysis</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">On-chain analysis of 10,000+ Solana wallets over 14 days. Examines transaction patterns, whale concentration, and suspicious activity.</p>
+          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">On-chain analysis of 10,000 simulated Solana wallets over 14 days. Examines transaction patterns, whale concentration, and suspicious activity.</p>
           <span style="font-size:12px;color:var(--accent)">Read research →</span>
         </a>
         <a href="mev-extraction-case-study.html" style="display:block;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)">
           <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Case Study · Nov 5, 2026</div>
           <h3 style="font-family:var(--font-display);font-size:18px;margin:0 0 8px">MEV Extraction Case Study</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">Analysis of 50 real MEV transactions on Ethereum. Breaks down extraction methods, costs to users, and profits to searchers.</p>
+          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">Analysis of 50 modelled MEV transactions on Ethereum. Breaks down extraction methods, costs to users, and profits to searchers.</p>
           <span style="font-size:12px;color:var(--accent)">Read research →</span>
         </a>
         <a href="defi-protocol-liquidity-analysis.html" style="display:block;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)">
@@ -219,11 +215,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="section" id="market-snapshot">
       <div class="section-head">
         <h2>Market Snapshot</h2>
-        <p class="sub">Static reference · live prices on <a href="markets.html" style="color:var(--accent)">Markets</a></p>
+        <p class="sub">Live snapshot · full market on <a href="markets.html" style="color:var(--accent)">Markets</a></p>
       </div>
-      <div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
+      <div tabindex="0" role="region" aria-label="Market snapshot" style="overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
         <table style="width:100%;border-collapse:collapse;min-width:560px;font-size:14px">
-          <caption style="text-align:left;padding:12px 16px 0;color:var(--text-2);font-size:13px">Top assets tracked on ChainPlus — as of Nov 9, 2026 (CoinGecko). Prices and changes refresh live on the Markets page. Headlines above are from their original publication time.</caption>
+          <caption id="snapshotCaption" style="text-align:left;padding:12px 16px 0;color:var(--text-2);font-size:13px">Live snapshot — updates with this page load (CoinGecko). Full prices, charts and 45-second refreshes on the Markets page. Headlines above keep their original publication time.</caption>
           <thead>
             <tr style="background:var(--surface);border-bottom:1px solid var(--border)">
               <th style="text-align:left;padding:12px 16px;font-weight:600;color:var(--text)">Asset</th>
@@ -234,56 +230,56 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="bitcoin" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>Bitcoin</strong> <span style="color:var(--text-3);font-size:12px">BTC</span></td>
               <td style="padding:12px 16px;text-align:right">$74,422</td>
               <td style="padding:12px 16px;text-align:right;color:#f87171">−1.7%</td>
               <td style="padding:12px 16px;text-align:right">$1.50T</td>
               <td style="padding:12px 16px;color:var(--text-2)">Largest by market cap</td>
             </tr>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="ethereum" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>Ethereum</strong> <span style="color:var(--text-3);font-size:12px">ETH</span></td>
               <td style="padding:12px 16px;text-align:right">$2,128</td>
               <td style="padding:12px 16px;text-align:right;color:#f87171">−4.6%</td>
               <td style="padding:12px 16px;text-align:right">$260B</td>
               <td style="padding:12px 16px;color:var(--text-2)">Smart-contract platform</td>
             </tr>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="tether" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>Tether</strong> <span style="color:var(--text-3);font-size:12px">USDT</span></td>
               <td style="padding:12px 16px;text-align:right">$1.00</td>
               <td style="padding:12px 16px;text-align:right;color:var(--text-2)">+0.0%</td>
               <td style="padding:12px 16px;text-align:right">$177B</td>
               <td style="padding:12px 16px;color:var(--text-2)">USD stablecoin</td>
             </tr>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="binancecoin" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>BNB</strong> <span style="color:var(--text-3);font-size:12px">BNB</span></td>
               <td style="padding:12px 16px;text-align:right">$684.42</td>
               <td style="padding:12px 16px;text-align:right;color:#f87171">−1.6%</td>
               <td style="padding:12px 16px;text-align:right">$90.0B</td>
               <td style="padding:12px 16px;color:var(--text-2)">BNB Chain native token</td>
             </tr>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="usd-coin" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>USD Coin</strong> <span style="color:var(--text-3);font-size:12px">USDC</span></td>
               <td style="padding:12px 16px;text-align:right">$1.00</td>
               <td style="padding:12px 16px;text-align:right;color:var(--text-2)">−0.0%</td>
               <td style="padding:12px 16px;text-align:right">$70.3B</td>
               <td style="padding:12px 16px;color:var(--text-2)">USD stablecoin</td>
             </tr>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="ripple" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>XRP</strong> <span style="color:var(--text-3);font-size:12px">XRP</span></td>
               <td style="padding:12px 16px;text-align:right">$1.10</td>
               <td style="padding:12px 16px;text-align:right;color:#f87171">−5.7%</td>
               <td style="padding:12px 16px;text-align:right">$69.6B</td>
               <td style="padding:12px 16px;color:var(--text-2)">Payments network</td>
             </tr>
-            <tr style="border-bottom:1px solid var(--border)">
+            <tr data-coin="solana" style="border-bottom:1px solid var(--border)">
               <td style="padding:12px 16px"><strong>Solana</strong> <span style="color:var(--text-3);font-size:12px">SOL</span></td>
               <td style="padding:12px 16px;text-align:right">$86.63</td>
               <td style="padding:12px 16px;text-align:right;color:#f87171">−2.8%</td>
               <td style="padding:12px 16px;text-align:right">$51.2B</td>
               <td style="padding:12px 16px;color:var(--text-2)">High-throughput L1</td>
             </tr>
-            <tr>
+            <tr data-coin="tron">
               <td style="padding:12px 16px"><strong>TRON</strong> <span style="color:var(--text-3);font-size:12px">TRX</span></td>
               <td style="padding:12px 16px;text-align:right">$0.32</td>
               <td style="padding:12px 16px;text-align:right;color:#f87171">−0.9%</td>
@@ -296,48 +292,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p style="margin:12px 0 0;font-size:13px;color:var(--text-2)">Market data on ChainPlus is sourced from CoinGecko and refreshed live on the <a href="markets.html" style="color:var(--accent)">Markets page</a>. This snapshot is static reference context for the homepage.</p>
     </section>
 
-    <!-- Latest Insights: original editorial content -->
+    <!-- Guides & Explainers -->
     <section class="section" id="latest-insights">
       <div class="section-head">
-        <h2>Latest Insights</h2>
-        <p class="sub">Original explainers and analysis by Mike Tembo</p>
+        <h2>Guides &amp; Explainers</h2>
+        <p class="sub">Plain-language guides by Mike Tembo</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
-        <a href="bitcoin-30-day-analysis.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Data Analysis · Nov 5, 2026</div>
-          <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">Bitcoin 30-Day Price Analysis</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">Data-backed analysis of BTC price action with charts, methodology, and key observations.</p>
-        </a>
-        <a href="solana-wallet-activity-analysis.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Data Analysis · Nov 5, 2026</div>
-          <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">Solana Wallet Activity Analysis</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">On-chain patterns, whale concentration, and transaction activity across 10,000+ wallets.</p>
-        </a>
-        <a href="mev-extraction-case-study.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Case Study · Nov 5, 2026</div>
-          <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">MEV Extraction Case Study</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">Real MEV transactions analyzed: methods, costs to users, and mitigation strategies.</p>
-        </a>
-        <a href="defi-protocol-liquidity-analysis.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Data Analysis · Nov 5, 2026</div>
-          <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">DeFi Protocol Liquidity Analysis</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">TVL, volume, and capital efficiency across Uniswap, Curve, Aave, Compound, MakerDAO.</p>
-        </a>
         <a href="what-is-bitcoin.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Explainer · Jul 15, 2026</div>
+          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Explainer · Aug 14, 2026</div>
           <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">What Is Bitcoin and How Does It Work?</h3>
           <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">A beginner-friendly guide to Bitcoin: what it is, how it works, why it matters.</p>
         </a>
         <a href="understanding-ethereum.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Explainer · Jul 28, 2026</div>
+          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Explainer · Aug 21, 2026</div>
           <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">Understanding Ethereum: Smart Contracts and DeFi</h3>
           <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">What is Ethereum, how do smart contracts work, and why is it the foundation of DeFi?</p>
+        </a>
+        <a href="crypto-market-cycles.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
+          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Explainer · Oct 2, 2026</div>
+          <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">Crypto Market Cycles, Explained</h3>
+          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">How boom-and-bust cycles work, what drives them, and how to read the signs.</p>
+        </a>
+        <a href="how-to-spot-crypto-scams.html" style="display:block;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text)">
+          <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Guide · Oct 16, 2026</div>
+          <h3 style="font-family:var(--font-display);font-size:16px;margin:0 0 6px">How to Spot Crypto Scams</h3>
+          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.5">The red flags behind fake tokens, phishing sites, rug pulls and recovery scams.</p>
         </a>
       </div>
       <div style="text-align:center;margin-top:16px">
         <a href="insights.html" style="color:var(--accent);font-size:14px;font-weight:500">View all insights →</a>
       </div>
     </section>
+
 <!-- Section hub cards -->
     <section class="section">
       <div class="section-head">
@@ -357,7 +344,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </a>
         <a href="topic.html" style="display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;color:var(--text);transition:transform 0.15s,box-shadow 0.15s">
           <h3 style="font-family:var(--font-display);font-size:18px;margin:0 0 6px;color:var(--accent)">Topics</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">Rising topics extracted from the news feed with sentiment analysis and momentum.</p>
+          <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5">Rising topics extracted from the news feed with sentiment signals and mention volume.</p>
           <span style="font-size:12px;color:var(--accent)">View topics →</span>
         </a>
         <a href="opensource.html" style="display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;color:var(--text);transition:transform 0.15s,box-shadow 0.15s">
@@ -378,19 +365,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="container" style="max-width:720px">
     <h2 style="font-family:var(--font-display);font-size:22px;margin:0 0 16px">About ChainPlus</h2>
     <div style="line-height:1.7;color:var(--text-2);font-size:15px">
-      <p>ChainPlus is a real-time cryptocurrency news aggregator and market data platform. We collect headlines and short excerpts from 300+ trusted crypto news sources, track market prices for 100+ cryptocurrencies, surface trending topics from our news feed with sentiment signals, and publish original data-backed research and editorial insights.</p>
+      <p>ChainPlus is a real-time cryptocurrency news aggregator and market data platform. We collect headlines and short excerpts from trusted crypto news sources, track market prices for 100+ cryptocurrencies, surface trending topics from our news feed with sentiment signals, and publish original explainers and clearly-labelled illustrative models.</p>
       <p>Our goal is to cut through the noise in crypto information. The crypto space generates thousands of headlines daily, most of which are price commentary or recycled press releases. ChainPlus filters, categorizes, and presents this information so you can find what matters quickly — with direct links to the original publishers.</p>
       <h3 style="font-family:var(--font-display);font-size:18px;margin:24px 0 8px;color:var(--text)">What We Offer</h3>
       <ul style="padding-left:20px;margin:0 0 16px">
-        <li><strong>Featured Analysis</strong> — Original, data-backed research with methodology and reproducible sources. See <a href="research.html" style="color:var(--accent)">Research</a>.</li>
+        <li><strong>Featured Analysis</strong> — Original analysis and illustrative models with methodology and stated limitations. See <a href="research.html" style="color:var(--accent)">Research</a>.</li>
         <li><strong>Market Snapshot</strong> — Static market context on the homepage and live prices, 24h changes, and charts on the <a href="markets.html" style="color:var(--accent)">Markets page</a>.</li>
-        <li><strong>Breaking News</strong> — Live headlines and short excerpts from 300+ sources, updated every 45 seconds, always linking to the original source.</li>
+        <li><strong>Breaking News</strong> — Live headlines and short excerpts from curated crypto sources, updated every 45 seconds, always linking to the original source.</li>
         <li><strong>Topics</strong> — Trending topics from the news feed with sentiment analysis.</li>
         <li><strong>Open Source</strong> — Trending blockchain repositories from GitHub.</li>
         <li><strong>Insights</strong> — Original editorial explainers, guides, and analysis written by Mike Tembo.</li>
       </ul>
       <h3 style="font-family:var(--font-display);font-size:18px;margin:24px 0 8px;color:var(--text)">Data Sources</h3>
-      <p>News from 300+ RSS/Atom feeds. Market data from CoinGecko. Open-source data from GitHub. Sentiment from the Fear &amp; Greed Index. All data is attributed to its original source.</p>
+      <p>News from curated RSS/Atom feeds. Market data from CoinGecko. Open-source data from GitHub. Sentiment from the Fear &amp; Greed Index. All data is attributed to its original source.</p>
       <h3 style="font-family:var(--font-display);font-size:18px;margin:24px 0 8px;color:var(--text)">Editorial Standards</h3>
       <p>We do not republish full articles — only headlines and short excerpts with links to original sources. Sponsored posts are accepted and clearly labeled as such. All original research and insights are written by Mike Tembo based on independent analysis of public data.</p>
     </div>
@@ -402,57 +389,57 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="main-col">
           <div class="section-head">
             <h2 id="sectionTitle">Latest headlines</h2>
-            <p class="sub" id="sectionSub">Fresh from 300+ sources · sorted by recency</p>
+            <p class="sub" id="sectionSub">Fresh from curated crypto sources · sorted by recency</p>
           </div>
           <div id="storiesGrid" class="stories-grid">
 <!--STORIES_START-->
 <article class="story" data-prerendered="1" style="opacity:1;transform:none">
-  <span class="story-cat">defi</span>
-  <h3 class="story-title">Kraken parent Payward and its clients buy AAVE tokens in DeFi investment push</h3>
-  <p class="story-dek">The investment follows talks first reported by CoinDesk in June that included a proposed equity stake in Aave Group.</p>
-  <div class="story-meta"><span class="src">www.coindesk.com</span></div>
-</article>
-<article class="story" data-prerendered="1" style="opacity:1;transform:none">
-  <span class="story-cat">bitcoin</span>
-  <h3 class="story-title">Tether and Tron Quietly Scrapped T3 Crime Unit Two Months Before $6.3 Billion Binance Hack</h3>
-  <p class="story-dek">Bitcoin Magazine Tether and Tron Quietly Scrapped T3 Crime Unit Two Months Before $6.3 Billion Binance Hack The T3 Financial Crime Unit, which said it froze mor</p>
-  <div class="story-meta"><span class="src">bitcoinmagazine.com</span></div>
-</article>
-<article class="story" data-prerendered="1" style="opacity:1;transform:none">
-  <span class="story-cat">bitcoin</span>
-  <h3 class="story-title">Riot (RIOT) Names Anthropic as Tenant in $28 Billion Texas Lease, Could Owe It 12% Interest</h3>
-  <p class="story-dek">Bitcoin Magazine Riot (RIOT) Names Anthropic as Tenant in $28 Billion Texas Lease, Could Owe It 12% Interest Riot&#x27;s 10-Q identifies Anthropic as the AI lab behi</p>
-  <div class="story-meta"><span class="src">bitcoinmagazine.com</span></div>
-</article>
-<article class="story" data-prerendered="1" style="opacity:1;transform:none">
-  <span class="story-cat">bitcoin</span>
-  <h3 class="story-title">Bitcoin Price Trades Near $79,600 as Oil Rebounds and Bank of England Hikes Rates</h3>
-  <p class="story-dek">Bitcoin Magazine Bitcoin Price Trades Near $79,600 as Oil Rebounds and Bank of England Hikes Rates Bitcoin price slipped back below $80,000 on Thursday morning.</p>
-  <div class="story-meta"><span class="src">bitcoinmagazine.com</span></div>
-</article>
-<article class="story" data-prerendered="1" style="opacity:1;transform:none">
-  <span class="story-cat">bitcoin</span>
-  <h3 class="story-title">Here’s what happened in crypto today</h3>
-  <p class="story-dek">Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regula</p>
-  <div class="story-meta"><span class="src">cointelegraph.com</span></div>
+  <span class="story-cat">general</span>
+  <h3 class="story-title"><a href="https://www.coindesk.com/business/2026/11/18/payward-the-owner-of-crypto-exchange-kraken-is-buying-its-ceo-s-venture-capital-business-tribe" target="_blank" rel="noopener">Payward, the owner of crypto exchange Kraken, is buying its CEO’s venture capital business, Tribe</a></h3>
+  <p class="story-dek">Sethi, who was appointed co-CEO of Kraken in October 2024, is also the chairman of Tribe Capital.</p>
+  <div class="story-meta"><span class="src">coindesk.com</span> · <time datetime="2026-11-18T22:30:00+00:00">Nov 18, 2026 22:30 UTC</time></div>
 </article>
 <article class="story" data-prerendered="1" style="opacity:1;transform:none">
   <span class="story-cat">general</span>
-  <h3 class="story-title">Sam Altman Says It&#x27;s &#x27;Fucking Annoying&#x27; His RAM Comments Were Taken Out of Context</h3>
-  <p class="story-dek">The OpenAI CEO briefly renamed himself &quot;Ram Altman&quot; on X after Elon Musk mocked him for saying idle home PC memory is &quot;quite terrible.&quot;</p>
-  <div class="story-meta"><span class="src">decrypt.co</span></div>
+  <h3 class="story-title"><a href="https://cryptobriefing.com/nadella-microsoft-lease-spacex-compute-capacity/" target="_blank" rel="noopener">Nadella says Microsoft would lease SpaceX compute capacity if it were available</a></h3>
+  <p class="story-dek">Microsoft&#x27;s openness to leasing external compute capacity highlights the growing demand for AI resources, driving collaboration across industries. The post appeared first on Crypto</p>
+  <div class="story-meta"><span class="src">cryptobriefing.com</span> · <time datetime="2026-11-18T22:23:25+00:00">Nov 18, 2026 22:23 UTC</time></div>
+</article>
+<article class="story" data-prerendered="1" style="opacity:1;transform:none">
+  <span class="story-cat">bitcoin</span>
+  <h3 class="story-title"><a href="https://decrypt.co/383586/ledger-confirms-tampered-bitcoin-wallets-berlin-spreads-beyond-asia" target="_blank" rel="noopener">Ledger Confirms Tampered Bitcoin Wallets in Berlin as Spy Implant Probe Spreads Beyond Asia</a></h3>
+  <p class="story-dek">Ledger says its hardware implant investigation has confirmed tampered devices in Berlin and is examining two suspected units in Dubai, as the incident spreads beyond Southeast Asia</p>
+  <div class="story-meta"><span class="src">decrypt.co</span> · <time datetime="2026-11-18T22:16:02+00:00">Nov 18, 2026 22:16 UTC</time></div>
 </article>
 <article class="story" data-prerendered="1" style="opacity:1;transform:none">
   <span class="story-cat">general</span>
-  <h3 class="story-title">Blockchain is ‘perfect solution’ for AI agent trust, VeChain CEO says</h3>
-  <p class="story-dek">Sunny Lu said AI agents would need identity and reputation systems, making the case while promoting agent-building platform VeWorld.ai.</p>
-  <div class="story-meta"><span class="src">cointelegraph.com</span></div>
+  <h3 class="story-title"><a href="https://cryptobriefing.com/moodys-lowers-nvidia-outlook-stable/" target="_blank" rel="noopener">Moody’s lowers Nvidia’s outlook to stable from positive</a></h3>
+  <p class="story-dek">Moody&#x27;s stable outlook for Nvidia suggests tempered growth expectations, impacting investor sentiment despite unchanged credit rating. The post appeared first on Crypto Briefing .</p>
+  <div class="story-meta"><span class="src">cryptobriefing.com</span> · <time datetime="2026-11-18T22:15:27+00:00">Nov 18, 2026 22:15 UTC</time></div>
 </article>
 <article class="story" data-prerendered="1" style="opacity:1;transform:none">
-  <span class="story-cat">general</span>
-  <h3 class="story-title">Can decentralized phone networks power the AI revolution?</h3>
-  <p class="story-dek">Decentralized AI networks want to turn everyday phones into an alternative to centralized computing infrastructure — but skeptics have their doubts.</p>
-  <div class="story-meta"><span class="src">cointelegraph.com</span></div>
+  <span class="story-cat">regulation</span>
+  <h3 class="story-title"><a href="https://www.theblock.co/news/regulation/2026-11-18-senators-treasury-must-ensure-equal-footing-for-stablecoin-issuers-in-genius-act-implementation-443501" target="_blank" rel="noopener">Senators: Treasury must ensure ‘equal footing’ for stablecoin issuers in GENIUS Act implementation</a></h3>
+  <p class="story-dek">Senators are pressing Treasury Secretary Bessent to grant a safe harbor for stablecoin issuers operating under state regulatory frameworks.</p>
+  <div class="story-meta"><span class="src">theblock.co</span> · <time datetime="2026-11-18T22:09:17+00:00">Nov 18, 2026 22:09 UTC</time></div>
+</article>
+<article class="story" data-prerendered="1" style="opacity:1;transform:none">
+  <span class="story-cat">bitcoin</span>
+  <h3 class="story-title"><a href="https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener">Here’s what happened in crypto today</a></h3>
+  <p class="story-dek">Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.</p>
+  <div class="story-meta"><span class="src">cointelegraph.com</span> · <time datetime="2026-11-18T22:09:15+00:00">Nov 18, 2026 22:09 UTC</time></div>
+</article>
+<article class="story" data-prerendered="1" style="opacity:1;transform:none">
+  <span class="story-cat">regulation</span>
+  <h3 class="story-title"><a href="https://cryptobriefing.com/satya-nadella-microsoft-outages-ai/" target="_blank" rel="noopener">Satya Nadella addresses Microsoft outages, says AI cuts both ways on software flaws</a></h3>
+  <p class="story-dek">The incident highlights the critical dependency on tech giants and the dual role of AI in both mitigating and exposing software vulnerabilities. The post appeared first on Crypto B</p>
+  <div class="story-meta"><span class="src">cryptobriefing.com</span> · <time datetime="2026-11-18T22:03:58+00:00">Nov 18, 2026 22:03 UTC</time></div>
+</article>
+<article class="story" data-prerendered="1" style="opacity:1;transform:none">
+  <span class="story-cat">bitcoin</span>
+  <h3 class="story-title"><a href="https://ambcrypto.com/glassnode-flags-mounting-capitulation-and-realized-losses-across-bitcoin-markets/" target="_blank" rel="noopener">Glassnode flags mounting capitulation and realized losses across Bitcoin markets</a></h3>
+  <p class="story-dek">The Bitcoin short-term holder cost basis at $74.1k and the $62k-$66k August block were the two pivotal price regions to watch.</p>
+  <div class="story-meta"><span class="src">ambcrypto.com</span> · <time datetime="2026-11-18T22:00:33+00:00">Nov 18, 2026 22:00 UTC</time></div>
 </article>
 <!--STORIES_END-->
           </div>
@@ -461,7 +448,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
 
-        <aside class="rail">
+        <div class="rail">
           <div class="widget">
             <div class="widget-head"><h3>Top Movers</h3><span class="sub">24h</span></div>
             <div id="topMoversWidget"><div class="skeleton skeleton-line"></div></div>
@@ -474,21 +461,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <a href="topic.html" style="font-size:12px;color:var(--accent);text-decoration:none">View all topics →</a>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
       </div>
 </main>
-<section class="section">
+<section class="section" role="region" aria-label="Newsletter">
   <div class="container">
     <div class="cta-widget">
       <h3 style="font-family:var(--font-display);font-size:24px;margin:0 0 8px">Stay in the loop</h3>
       <p class="muted small" style="margin:0 0 16px">Get the top crypto headlines in your inbox. No spam, unsubscribe anytime.</p>
-      <form class="form" style="max-width:420px;margin:0 auto" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const i=f.querySelector('input[type=email]');const b=f.querySelector('button');b.disabled=true;b.textContent='...';try{const r=await fetch((window.CHAINPLUS_API||localStorage.getItem('cp-api-base')||'https://chainpulse-api.miketembo828.workers.dev')+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast(d.message==='already subscribed'?'You\'re already subscribed!':'Thanks! You\'re subscribed.');i.value='';}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Subscribe';})();">
+      <form class="form" style="max-width:420px;margin:0 auto" onsubmit="event.preventDefault(); (async()=>{const f=event.target;const i=f.querySelector('input[type=email]');const b=f.querySelector('button');b.disabled=true;b.textContent='...';try{const r=await fetch((window.CHAINPLUS_API||'https://chainpulse-api.miketembo828.workers.dev')+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value,'cf-turnstile-response':(f.querySelector('input[name="cf-turnstile-response"]')||{}).value||''})});const d=await r.json();if(d.ok){window.__toast(d.message==='already subscribed'?'You\'re already subscribed!':'Thanks! You\'re subscribed.');i.value='';}else{window.__toast(d.error||'Something went wrong.');}}catch(e){window.__toast('Network error. Try again.');}b.disabled=false;b.textContent='Subscribe';})();">
         <input type="email" placeholder="you@example.com" required aria-label="Email address" />
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAF13hunwl49-ZsZt" data-action="subscribe" style="margin:12px 0"></div>
       <button type="submit">Subscribe</button>
+      <p class="muted small" style="margin:8px 0 0;font-size:12px">By subscribing you agree to our <a href="privacy.html" style="color:var(--accent);text-decoration:underline">Privacy Policy</a>. Unsubscribe anytime.</p>
       </form>
     </div>
   </div>
@@ -521,19 +509,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

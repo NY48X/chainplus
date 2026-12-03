@@ -3,11 +3,14 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>FAQ — ChainPlus</title>
-<meta name="description" content="Frequently asked questions about ChainPlus." />
+<meta name="description" content="Answers to common questions about ChainPlus: sources, updates, market data, cookies and the newsletter." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://chainplus.tech/faq.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="FAQ — ChainPlus" />
 <meta property="og:description" content="Frequently asked questions about ChainPlus crypto news aggregator." />
@@ -39,14 +42,6 @@
     wait_for_update: 500
   });
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<!-- End Google Tag Manager -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -127,13 +122,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header class="masthead">
   <div class="masthead-top">
     <a class="brand" href="index.html">ChainPlus<span class="dot">.</span></a>
-        <nav class="mast-nav" aria-label="Primary">
+        <button id="mobileMenuBtn" class="iconbtn mobile-only" aria-label="Open menu" aria-expanded="false" style="margin-left:auto">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <nav class="mast-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="markets.html">Markets</a>
       <a href="opensource.html">Open source</a>
       <a href="insights.html">Insights</a>
       <a href="research.html">Research</a>
       <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
       <a href="methodology.html">Methodology</a>
       <a href="about.html">About</a>
@@ -201,7 +200,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </details>
       <details style="margin-bottom:12px;padding:12px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface)">
         <summary style="cursor:pointer;font-weight:600;font-size:14px">What is your editorial policy?</summary>
-        <p style="margin:8px 0 0;font-size:14px;color:var(--text-2);line-height:1.6">Our editorial policy prioritizes accuracy, transparency, and independence. We aggregate news from 300+ trusted sources and show headlines and short excerpts with links to original sources. Our original insights are based on our own analysis of on-chain data and market patterns. We do not republish full articles — only headlines and short excerpts with links to original sources. We disclose our data sources, methodology, and limitations on our Methodology page.</p>
+        <p style="margin:8px 0 0;font-size:14px;color:var(--text-2);line-height:1.6">Our editorial policy prioritizes accuracy, transparency, and independence. We aggregate news from curated trusted sources and show headlines and short excerpts with links to original sources. Our original insights are based on our own analysis of on-chain data and market patterns. We do not republish full articles — only headlines and short excerpts with links to original sources. We disclose our data sources, methodology, and limitations on our Methodology page.</p>
       </details>
       <details style="margin-bottom:12px;padding:12px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface)">
         <summary style="cursor:pointer;font-weight:600;font-size:14px">Is ChainPlus free to use?</summary>
@@ -237,19 +236,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

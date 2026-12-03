@@ -3,20 +3,23 @@
 <head>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="da29f2f3-29a6-4771-8322-269acbac897f" data-blockingmode="auto" type="text/javascript"></script>
   <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ethereum Gas Fee Analysis: Fees, L2 Migration and the Cost of a Transaction in Fall 2026 — ChainPlus</title>
-  <meta name="description" content="An original ChainPlus analysis of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs." />
+  <meta name="description" content="A ChainPlus illustrative model of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs." />
   <meta name="author" content="Mike Tembo" />
   <link rel="canonical" href="https://chainplus.tech/ethereum-gas-fee-analysis.html" />
+  <link rel="alternate" type="application/rss+xml" title="ChainPlus RSS" href="https://chainplus.tech/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Ethereum Gas Fee Analysis: Fees, L2 Migration and the Cost of a Transaction in Fall 2026" />
-  <meta property="og:description" content="An original ChainPlus analysis of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs." />
+  <meta property="og:description" content="A ChainPlus illustrative model of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs." />
   <meta property="og:site_name" content="ChainPlus" />
   <meta property="og:image" content="https://chainplus.tech/og-image.png" />
   <meta property="og:url" content="https://chainplus.tech/ethereum-gas-fee-analysis.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ethereum Gas Fee Analysis: Fees, L2 Migration and the Cost of a Transaction in Fall 2026" />
-  <meta name="twitter:description" content="An original ChainPlus analysis of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs." />
+  <meta name="twitter:description" content="A ChainPlus illustrative model of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs." />
   <meta name="twitter:image" content="https://chainplus.tech/og-image.png" />
   <link rel="preload" href="styles.css" as="style" />
 <link rel="stylesheet" href="styles.css" />
@@ -28,7 +31,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Ethereum Gas Fee Analysis: Fees, L2 Migration and the Cost of a Transaction in Fall 2026",
-  "description": "An original ChainPlus analysis of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs.",
+  "description": "A ChainPlus illustrative model of Ethereum gas fees from September to November 2026: median gwei, L2 share of activity, and what rollups mean for mainnet costs.",
   "url": "https://chainplus.tech/ethereum-gas-fee-analysis.html",
   "datePublished": "2026-10-08",
   "dateModified": "2026-10-08",
@@ -55,8 +58,6 @@
     wait_for_update: 500
   });
 </script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQ5DD4BC');</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503915493262909" crossorigin="anonymous" data-cookieconsent="marketing"></script>
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -85,9 +86,8 @@
   </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQ5DD4BC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <header class="masthead">
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
     <div class="masthead-top container">
       <a class="brand" href="index.html" aria-label="ChainPlus home">ChainPlus<span class="dot">.</span></a>
       <button id="mobileMenuBtn" class="iconbtn mobile-only" aria-label="Open menu" aria-expanded="false" style="margin-left:auto">
@@ -107,6 +107,8 @@
     </div>
   </nav>
   <main id="main">
+<div class="model-notice" role="note"><strong>Illustrative model.</strong> Figures on this page are synthesized estimates, not measured on-chain data. See the <a href="methodology.html">methodology</a>.</div>
+
   <div class="container" style="padding-top:24px;max-width:800px">
     <nav aria-label="Breadcrumb" style="margin-bottom:16px;font-size:13px;color:var(--muted)">
       <a href="index.html" style="color:var(--accent)">Home</a> &rsaquo;<a href="insights.html" style="color:var(--accent)">Insights</a> &rsaquo;<span>Ethereum Gas Fee Analysis: Fees, L2 Migration and the Cost of a Transaction in Fall 2026</span>
@@ -170,6 +172,7 @@
         <a href="index.html">Home</a>
         <a href="markets.html">Markets</a>
         <a href="news.html">News</a>
+        <a href="archive.html">Archive</a>
         <a href="topic.html">Topics</a>
         <a href="opensource.html">Open Source</a>
         <a href="insights.html">Insights</a>
@@ -185,19 +188,19 @@
         <a href="privacy.html">Privacy Policy</a>
         <a href="cookies.html">Cookie Policy</a>
         <a href="javascript:Cookiebot.renew()" id="CookiebotPrivacyTrigger">Cookie Settings</a>
-        <a href="javascript:Cookiebot.renew()">Privacy settings</a>
+        <a href="unsubscribe.html">Unsubscribe</a>
         <a href="terms.html">Terms of Use</a>
       </div>
       <div>
         <h3>Data</h3>
-        <a href="https://cryptocurrency.cv" target="_blank" rel="noopener">News API</a>
+        <a href="methodology.html#current-publisher-feeds">Publisher feeds</a>
         <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ChainPlus. All rights reserved. Not financial advice.</span>
-      <span>Updated every 45 seconds · 300+ sources</span>
+      <span>News refreshes every 45 seconds · curated crypto sources</span>
     </div>
   </div>
 </footer>

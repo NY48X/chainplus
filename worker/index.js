@@ -1,5 +1,20 @@
-const F=['https://cointelegraph.com/rss','https://www.coindesk.com/arc/outboundfeeds/rss/','https://decrypt.co/feed','https://bitcoinmagazine.com/feed'];
-const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Content-Type':'application/json'};
+const SOURCES=[
+  {name:'Cointelegraph',url:'https://cointelegraph.com/rss'},
+  {name:'CoinDesk',url:'https://www.coindesk.com/arc/outboundfeeds/rss/'},
+  {name:'Decrypt',url:'https://decrypt.co/feed'},
+  {name:'Bitcoin Magazine',url:'https://bitcoinmagazine.com/feed'},
+  {name:'The Block',url:'https://www.theblock.co/rss.xml'},
+  {name:'Unchained',url:'https://unchainedcrypto.com/feed/'},
+  {name:'AMBCrypto',url:'https://ambcrypto.com/feed/'},
+  {name:'NewsBTC',url:'https://www.newsbtc.com/feed/'},
+  {name:'U.Today',url:'https://u.today/rss'},
+  {name:'Crypto Briefing',url:'https://cryptobriefing.com/feed/'},
+  {name:'Blockworks',url:'https://blockworks.co/feed'},
+  {name:'CryptoPotato',url:'https://cryptopotato.com/feed/'},
+  {name:'CoinGape',url:'https://coingape.com/feed/'}
+];
+const F=SOURCES.map(function(s){return s.url;});
+const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Content-Type':'application/json','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'};
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function decodeEntities(s){
   if(!s) return '';
@@ -136,7 +151,8 @@ function trend(arts){
     }
     return out;
   }
-  const entries=Object.entries(c).filter(function(e){const isBg=e[0].includes(' ');return isBg?e[1]>=1:e[1]>=2;});
+  const JUNK=/^(week|weeks|back|year|years|day|days|month|months|today|yesterday|tomorrow|first|last|next|one|two|three|four|five|six|seven|eight|nine|ten|best|top|big|major|more|most|less|still|even|amid|under|over|new|says|said)$/;
+  const entries=Object.entries(c).filter(function(e){const isBg=e[0].includes(' ');if(JUNK.test(e[0]))return false;if(isBg&&e[0].split(' ').some(function(w){return JUNK.test(w);}))return false;return isBg?e[1]>=1:e[1]>=2;});
   // Sort by count desc, then shuffle within tiers for variety
   const sorted=entries.sort(function(a,b){return b[1]-a[1];});
   // Shuffle within equal-count tiers for variety while preserving frequency ranking
@@ -157,7 +173,9 @@ function trend(arts){
     const word=e[0];
     const isBigram=word.includes(' ');
     const topic=isBigram?word.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' '):word.charAt(0).toUpperCase()+word.slice(1);
-    return{topic:topic,count:Math.round(e[1]*10)/10,sentiment:sentimentFor(word),recentHeadlines:arts.filter(function(a){return (a.title||'').toLowerCase().includes(word.split(' ')[0]);}).slice(0,2).map(function(a){return a.title;})};
+    const heads=arts.filter(function(a){return (a.title||'').toLowerCase().includes(word.split(' ')[0]);}).slice(0,5);
+    const headText=heads.map(function(a){return (a.title||'')+' '+(a.description||'');}).join(' ');
+    return{topic:topic,count:Math.round(e[1]*10)/10,sentiment:sentimentFor(headText),recentHeadlines:heads.slice(0,2).map(function(a){return a.title;})};
   });
 }
 const DISPOSABLE=new Set(['mailinator.com','guerrillamail.com','tempmail.com','throwaway.email','fakeinbox.com','trashmail.com','yopmail.com','sharklasers.com','guerrillamailblock.com','grr.la','dispostable.com','mailnesia.com','maildrop.cc','discard.email','temp-mail.org','getnada.com','mohmal.com','burpcollaborator.net','10minutemail.com','minutemail.com']);
@@ -168,6 +186,7 @@ function isDisposable(domain){
   return false;
 }
 function clamp(v,lo,hi,d){v=parseInt(v,10);if(isNaN(v))v=d;return Math.max(lo,Math.min(hi,v));}
+async function readJson(req){try{return await req.json();}catch(e){return null;}}
 function bodyTooLarge(req){const cl=req.headers.get('Content-Length');return cl!==null&&parseInt(cl,10)>10240;}
 async function hasMX(domain){
   try{
@@ -235,7 +254,7 @@ async function handle(req, env){
         const ip=req.headers.get('CF-Connecting-IP')||'unknown';
         if(!(await rateLimit('contact:'+ip,5,300)))return j({error:'too many requests, try again later'},429,true);
         if(bodyTooLarge(req))return j({error:'request too large'},413,true);
-        const body=await req.json();
+        const body=await readJson(req); if(!body)return j({error:'invalid JSON body'},400,true);
         const token=(body['cf-turnstile-response']||'').trim();
         const allowedHosts=(globalThis.TURNSTILE_HOSTNAMES||'chainplus.tech').split(',').map(function(h){return h.trim();}).filter(Boolean);
         if(!(await siteverify(token,'contact',ip,globalThis.TURNSTILE_SECRET,allowedHosts)))return j({error:'bot verification failed'},403,true);
@@ -267,7 +286,7 @@ async function handle(req, env){
         const ip=req.headers.get('CF-Connecting-IP')||'unknown';
         if(!(await rateLimit('subscribe:'+ip,10,300)))return j({error:'too many requests, try again later'},429,true);
         if(bodyTooLarge(req))return j({error:'request too large'},413,true);
-        const body=await req.json();
+        const body=await readJson(req); if(!body)return j({error:'invalid JSON body'},400,true);
         const token=(body['cf-turnstile-response']||'').trim();
         const allowedHosts=(globalThis.TURNSTILE_HOSTNAMES||'chainplus.tech').split(',').map(function(h){return h.trim();}).filter(Boolean);
         if(!(await siteverify(token,'subscribe',ip,globalThis.TURNSTILE_SECRET,allowedHosts)))return j({error:'bot verification failed'},403,true);
@@ -304,10 +323,19 @@ async function handle(req, env){
       }catch(e){console.error('Subscribe handler error:', e && e.message);return j({error:'subscribe failed'},500,true);}
     }
     if(p==='/api/unsubscribe'){
+      if(req.method==='GET'){
+        const email=(u.searchParams.get('email')||'').trim().toLowerCase();
+        let ok=false;
+        if(email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&globalThis.SUBSCRIBERS){
+          try{const existing=await globalThis.SUBSCRIBERS.get(email);if(existing){await globalThis.SUBSCRIBERS.delete(email);}ok=true;}catch(e){}
+        }
+        const msg=ok?'You have been unsubscribed.':'That unsubscribe link is invalid or expired.';
+        return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unsubscribe · ChainPlus</title><body style="font-family:system-ui,sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#111"><h1 style="font-size:24px">ChainPlus</h1><p>'+msg+'</p><p><a href="https://chainplus.tech/">Return to ChainPlus</a></p></body>',{status:200,headers:{'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'}});
+      }
       if(req.method!=='POST')return j({error:'method not allowed'},405,true);
       try{
         if(bodyTooLarge(req))return j({error:'request too large'},413,true);
-        const body=await req.json();
+        const body=await readJson(req); if(!body)return j({error:'invalid JSON body'},400,true);
         const email=(body.email||'').trim().toLowerCase();
         if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return j({error:'invalid email'},400,true);
         if(globalThis.SUBSCRIBERS){
@@ -333,7 +361,10 @@ async function handle(req, env){
       const t=trend(a);return j({trending:t},200,false,60);
     }
     if(p==='/api/categories'||p==='/api/categories/'||p==='/api/news/categories'||p==='/api/news/categories/'){
-      return j({categories:['all','bitcoin','ethereum','defi','solana','nft','regulation','markets']});
+      return j({categories:['all','bitcoin','ethereum','defi','solana','nft','regulation','markets','general']});
+    }
+    if(p==='/api/sources'||p==='/api/sources/'){
+      return j({sources:SOURCES.map(function(s){return {name:s.name,url:s.url,host:new URL(s.url).hostname.replace(/^www\./,'')};})},200,false,3600);
     }
     if(p==='/api/breaking'||p==='/api/breaking/'){
       const lim=clamp(u.searchParams.get('limit'),1,50,12);
